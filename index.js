@@ -6,6 +6,7 @@ import nodemon from "nodemon";
 import bodyParser from 'body-parser';
 import dotenv from "dotenv";
 import mysql from 'mysql2/promise';
+import bcrypt from "bcrypt";
 
 // Express app
 const app = express();
