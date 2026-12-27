@@ -47,27 +47,13 @@ app.get('/signup', (req, res) => {
 });
 
 app.post('/signupform', async (req, res) => {
-  const { username, email, password, confirmPassword } = req.body;
-  if (!username || username.trim().length < 3 || !email || !password || password.length < 8) {
-    return res.status(400).send('Username needs 3+ characters and password 8+.');
-  }
-  if (password !== confirmPassword) {
-    return res.status(400).send('Passwords do not match.');
-  }
-  try {
+    const { username, email, password, confirmPassword } = req.body;
     const hash = await bcrypt.hash(password, 10);
     await db.execute(
       'INSERT INTO users (username, email, hashedpassowrd) VALUES (?, ?, ?)',
-      [username.trim(), email, hash]
+      [username, email, hash]
     );
     res.redirect('/login');
-  } catch (err) {
-    if (err.code === 'ER_DUP_ENTRY') {
-      return res.status(409).send('Username or email already taken.');
-    }
-    console.error(err);
-    res.status(500).send('Something went wrong.');
-  }
 });
 
 app.listen(PORT, (error) => {
