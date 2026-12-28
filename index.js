@@ -50,7 +50,7 @@ app.get('/signup', (req, res) => {
 // sign up route
 app.post('/signupform', async(req, res) => {
     // parsing sign up form data
-    const { username, email, password, confirmPassword } = req.body;
+    const { username, email, password } = req.body;
     const hash = await bcrypt.hash(password, 10);
 
     // sql insert data query
