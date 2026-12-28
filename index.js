@@ -57,7 +57,7 @@ app.post('/signupform', async(req, res) => {
 
     try {
         const hash = await bcrypt.hash(password, 10);
-        const sql = 'INSERT INTO users (username, email, hashedpassowrd) VALUES (?, ?, ?)';
+        const sql = 'INSERT INTO users (username, email, hashedpassword) VALUES (?, ?, ?)';
         await db.execute(sql, [username, email, hash]);
         res.redirect('/login');
     } catch (err) {
@@ -80,7 +80,7 @@ app.post('/login', async(req, res) => {
     try {
         const [rows] = await db.execute('SELECT * FROM users WHERE email = ?', [email]);
         const user = rows[0];
-        const valid = user && await bcrypt.compare(password, user.password_hash);
+        const valid = user && await bcrypt.compare(password, user.hashedpassword);
 
         if (!valid) {
             return res.status(401).send('Invalid email or password.');
