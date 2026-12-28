@@ -1,173 +1,733 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign Up | Shopping Arena</title>
-<style>
-:root{--brand:#6d28d9;--brand-dark:#4c1d95;--accent:#f59e0b;--bg:#f4f4f7;--card:#fff;--text:#1f2030;--muted:#6b7080}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0}
-.wrap{max-width:1188px;margin:auto;padding:0 12px}
-
-header{background:var(--brand);color:#fff;position:sticky;top:0;z-index:20}
-.top{display:flex;justify-content:flex-end;gap:22px;font-size:12px;padding-top:6px;text-transform:uppercase}
-.main{display:flex;align-items:center;gap:24px;padding-top:12px;padding-bottom:16px}
-.logo{font-size:26px;font-weight:800;white-space:nowrap}
-.logo span{color:var(--accent)}
-.search{flex:1;display:flex;background:#fff;border-radius:6px;overflow:hidden}
-.search input{flex:1;border:0;outline:0;padding:12px 14px;font-size:14px;min-width:0}
-.search button{background:var(--accent);padding:0 20px;font-size:18px}
-.cart{position:relative;font-size:26px;background:none}
-.cart b{position:absolute;top:-4px;right:-10px;background:var(--accent);color:#000;font-size:11px;border-radius:10px;padding:1px 6px}
-
-.hero{display:grid;grid-template-columns:220px 1fr;gap:12px;margin-top:12px}
-.side{background:var(--card);border-radius:8px;list-style:none;padding:8px 0;font-size:13px}
-.side li{padding:7px 14px;cursor:pointer}
-.side li:hover{color:var(--brand);background:#f3efff}
-.slider{position:relative;overflow:hidden;border-radius:8px;min-height:340px}
-.track{display:flex;height:100%;transition:transform .5s}
-.slide{min-width:100%;display:flex;align-items:center;justify-content:space-between;padding:40px 60px;color:#fff}
-.slide h2{font-size:38px;line-height:1.15;margin-bottom:10px}
-.slide p{margin-bottom:20px}
-.slide a{display:inline-block;background:#fff;color:var(--text);padding:10px 24px;border-radius:30px;font-weight:700}
-.slide .art{font-size:130px}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#ffffffb0;font-size:20px}
-.prev{left:10px}.next{right:10px}
-.dots{position:absolute;bottom:12px;width:100%;display:flex;justify-content:center;gap:8px}
-.dots button{width:9px;height:9px;border-radius:9px;background:#ffffff80}
-.dots button.on{width:24px;background:#fff}
-
-.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
-.perks div{background:var(--card);border-radius:8px;padding:14px;text-align:center;font-size:14px;font-weight:600}
-
-h3{font-size:21px;font-weight:600;margin:28px 0 10px}
-.flash-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);padding:14px;border-bottom:1px solid #eee;border-radius:8px 8px 0 0}
-.flash-head strong{color:var(--brand)}
-.timer b{background:var(--brand);color:#fff;border-radius:4px;padding:3px 7px;margin:0 2px}
-.shop-all{margin-left:auto;border:1px solid var(--brand);color:var(--brand);padding:7px 16px;border-radius:4px;font-size:13px;text-transform:uppercase}
-
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.card{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-.card:hover{box-shadow:0 6px 18px #0002;transform:translateY(-3px)}
-.pic{aspect-ratio:1;display:grid;place-items:center;font-size:72px;background:#eeecf6}
-.pic img{width:100%;height:100%;object-fit:cover}
-.info{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
-.name{font-size:13px;line-height:1.35;height:35px;overflow:hidden}
-.price{color:var(--brand);font-size:18px;font-weight:700}
-.old{font-size:12px;color:var(--muted)}
-.old s{margin-right:6px}
-.add{margin-top:6px;background:var(--brand);color:#fff;padding:7px;border-radius:4px;font-size:13px}
-.add:hover{background:var(--brand-dark)}
-
-.cats{display:grid;grid-template-columns:repeat(8,1fr);background:var(--card);border-radius:8px;overflow:hidden}
-.cat{border:1px solid #f0f0f3;text-align:center;padding:16px 6px;font-size:13px;cursor:pointer;background:none}
-.cat span{display:block;font-size:40px;margin-bottom:8px}
-.cat:hover{box-shadow:0 0 12px #0002}
-
-.center{text-align:center;margin:20px 0}
-.more{background:none;border:1px solid var(--brand);color:var(--brand);padding:11px 80px;text-transform:uppercase;border-radius:4px}
-.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)}
-
-footer{background:#1e1b2e;color:#c9c7d6;margin-top:40px;font-size:13px}
-.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:36px;padding-bottom:30px}
-footer h4{color:#fff;margin-bottom:12px;font-size:15px}
-footer a{display:block;margin-bottom:8px}
-footer a:hover{color:var(--accent)}
-.copy{text-align:center;border-top:1px solid #ffffff20;padding:16px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,150%);background:#111;color:#fff;padding:11px 20px;border-radius:30px;font-size:14px;opacity:0;transition:.3s;z-index:30}
-.toast.show{transform:translate(-50%,0);opacity:1}
-
-@media(max-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:700px){
-  .top{justify-content:center;gap:14px}
-  .main{flex-wrap:wrap;gap:10px}.logo{flex:1}.search{order:3;flex-basis:100%}
-  .hero{grid-template-columns:1fr}.side{display:none}
-  .slider{min-height:210px}.slide{padding:24px 46px}.slide h2{font-size:23px}.slide .art{font-size:64px}
-  .perks{grid-template-columns:repeat(2,1fr)}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .cols{grid-template-columns:repeat(2,1fr)}
-}
-
-body{min-height:100vh;display:flex;flex-direction:column}
-.auth{flex:1;width:100%;display:grid;grid-template-columns:1fr 1fr;max-width:920px;margin:36px auto 0;padding:0 12px}
-.promo{background:linear-gradient(120deg,#6d28d9,#db2777);color:#fff;border-radius:12px 0 0 12px;padding:44px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.promo h2{font-size:30px;line-height:1.2}
-.promo ul{list-style:none;line-height:2.1}
-.box{background:var(--card);border-radius:0 12px 12px 0;padding:36px}
-.box h1{font-size:24px;margin-bottom:4px}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
-.field{margin-bottom:14px}
-.field input{width:100%;padding:11px 12px;border:1px solid #d6d5e0;border-radius:6px;font-size:14px}
-.field input:focus{outline:2px solid var(--brand);border-color:transparent}
-.check{display:flex;align-items:center;gap:7px;font-weight:400;margin-bottom:16px}
-.submit{width:100%;background:var(--brand);color:#fff;padding:12px;border-radius:6px;font-weight:700}
-.submit:hover{background:var(--brand-dark)}
-.switch{text-align:center;font-size:14px;margin-top:16px}
-.switch a{color:var(--brand);font-weight:700}
-.error{color:#b91c1c;font-size:13px;margin-bottom:10px}
-footer{width:100%}
-@media(max-width:700px){.auth{grid-template-columns:1fr;margin-top:16px}.promo{display:none}.box{border-radius:12px;padding:24px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Shopping Arena</title>
+    <style>
+         :root {
+            --brand: #6d28d9;
+            --brand-dark: #4c1d95;
+            --accent: #f59e0b;
+            --bg: #f4f4f7;
+            --card: #fff;
+            --text: #1f2030;
+            --muted: #6b7080
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+        
+        body {
+            font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text)
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+        
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 0
+        }
+        
+        .wrap {
+            max-width: 1188px;
+            margin: auto;
+            padding: 0 12px
+        }
+        
+        header {
+            background: var(--brand);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 20
+        }
+        
+        .top {
+            display: flex;
+            justify-content: flex-end;
+            gap: 22px;
+            font-size: 12px;
+            padding-top: 6px;
+            text-transform: uppercase
+        }
+        
+        .main {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding-top: 12px;
+            padding-bottom: 16px
+        }
+        
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            white-space: nowrap
+        }
+        
+        .logo span {
+            color: var(--accent)
+        }
+        
+        .search {
+            flex: 1;
+            display: flex;
+            background: #fff;
+            border-radius: 6px;
+            overflow: hidden
+        }
+        
+        .search input {
+            flex: 1;
+            border: 0;
+            outline: 0;
+            padding: 12px 14px;
+            font-size: 14px;
+            min-width: 0
+        }
+        
+        .search button {
+            background: var(--accent);
+            padding: 0 20px;
+            font-size: 18px
+        }
+        
+        .cart {
+            position: relative;
+            font-size: 26px;
+            background: none
+        }
+        
+        .cart b {
+            position: absolute;
+            top: -4px;
+            right: -10px;
+            background: var(--accent);
+            color: #000;
+            font-size: 11px;
+            border-radius: 10px;
+            padding: 1px 6px
+        }
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 12px;
+            margin-top: 12px
+        }
+        
+        .side {
+            background: var(--card);
+            border-radius: 8px;
+            list-style: none;
+            padding: 8px 0;
+            font-size: 13px
+        }
+        
+        .side li {
+            padding: 7px 14px;
+            cursor: pointer
+        }
+        
+        .side li:hover {
+            color: var(--brand);
+            background: #f3efff
+        }
+        
+        .slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            min-height: 340px
+        }
+        
+        .track {
+            display: flex;
+            height: 100%;
+            transition: transform .5s
+        }
+        
+        .slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 60px;
+            color: #fff
+        }
+        
+        .slide h2 {
+            font-size: 38px;
+            line-height: 1.15;
+            margin-bottom: 10px
+        }
+        
+        .slide p {
+            margin-bottom: 20px
+        }
+        
+        .slide a {
+            display: inline-block;
+            background: #fff;
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 700
+        }
+        
+        .slide .art {
+            font-size: 130px
+        }
+        
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ffffffb0;
+            font-size: 20px
+        }
+        
+        .prev {
+            left: 10px
+        }
+        
+        .next {
+            right: 10px
+        }
+        
+        .dots {
+            position: absolute;
+            bottom: 12px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px
+        }
+        
+        .dots button {
+            width: 9px;
+            height: 9px;
+            border-radius: 9px;
+            background: #ffffff80
+        }
+        
+        .dots button.on {
+            width: 24px;
+            background: #fff
+        }
+        
+        .perks {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 12px
+        }
+        
+        .perks div {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600
+        }
+        
+        h3 {
+            font-size: 21px;
+            font-weight: 600;
+            margin: 28px 0 10px
+        }
+        
+        .flash-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: var(--card);
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            border-radius: 8px 8px 0 0
+        }
+        
+        .flash-head strong {
+            color: var(--brand)
+        }
+        
+        .timer b {
+            background: var(--brand);
+            color: #fff;
+            border-radius: 4px;
+            padding: 3px 7px;
+            margin: 0 2px
+        }
+        
+        .shop-all {
+            margin-left: auto;
+            border: 1px solid var(--brand);
+            color: var(--brand);
+            padding: 7px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            text-transform: uppercase
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px
+        }
+        
+        .card {
+            background: var(--card);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: .2s
+        }
+        
+        .card:hover {
+            box-shadow: 0 6px 18px #0002;
+            transform: translateY(-3px)
+        }
+        
+        .pic {
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            font-size: 72px;
+            background: #eeecf6
+        }
+        
+        .pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+        
+        .info {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1
+        }
+        
+        .name {
+            font-size: 13px;
+            line-height: 1.35;
+            height: 35px;
+            overflow: hidden
+        }
+        
+        .price {
+            color: var(--brand);
+            font-size: 18px;
+            font-weight: 700
+        }
+        
+        .old {
+            font-size: 12px;
+            color: var(--muted)
+        }
+        
+        .old s {
+            margin-right: 6px
+        }
+        
+        .add {
+            margin-top: 6px;
+            background: var(--brand);
+            color: #fff;
+            padding: 7px;
+            border-radius: 4px;
+            font-size: 13px
+        }
+        
+        .add:hover {
+            background: var(--brand-dark)
+        }
+        
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            background: var(--card);
+            border-radius: 8px;
+            overflow: hidden
+        }
+        
+        .cat {
+            border: 1px solid #f0f0f3;
+            text-align: center;
+            padding: 16px 6px;
+            font-size: 13px;
+            cursor: pointer;
+            background: none
+        }
+        
+        .cat span {
+            display: block;
+            font-size: 40px;
+            margin-bottom: 8px
+        }
+        
+        .cat:hover {
+            box-shadow: 0 0 12px #0002
+        }
+        
+        .center {
+            text-align: center;
+            margin: 20px 0
+        }
+        
+        .more {
+            background: none;
+            border: 1px solid var(--brand);
+            color: var(--brand);
+            padding: 11px 80px;
+            text-transform: uppercase;
+            border-radius: 4px
+        }
+        
+        .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 30px;
+            color: var(--muted)
+        }
+        
+        footer {
+            background: #1e1b2e;
+            color: #c9c7d6;
+            margin-top: 40px;
+            font-size: 13px
+        }
+        
+        .cols {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            padding-top: 36px;
+            padding-bottom: 30px
+        }
+        
+        footer h4 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 15px
+        }
+        
+        footer a {
+            display: block;
+            margin-bottom: 8px
+        }
+        
+        footer a:hover {
+            color: var(--accent)
+        }
+        
+        .copy {
+            text-align: center;
+            border-top: 1px solid #ffffff20;
+            padding: 16px
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translate(-50%, 150%);
+            background: #111;
+            color: #fff;
+            padding: 11px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            opacity: 0;
+            transition: .3s;
+            z-index: 30
+        }
+        
+        .toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1
+        }
+        
+        @media(max-width:1000px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr)
+            }
+            .cats {
+                grid-template-columns: repeat(4, 1fr)
+            }
+        }
+        
+        @media(max-width:700px) {
+            .top {
+                justify-content: center;
+                gap: 14px
+            }
+            .main {
+                flex-wrap: wrap;
+                gap: 10px
+            }
+            .logo {
+                flex: 1
+            }
+            .search {
+                order: 3;
+                flex-basis: 100%
+            }
+            .hero {
+                grid-template-columns: 1fr
+            }
+            .side {
+                display: none
+            }
+            .slider {
+                min-height: 210px
+            }
+            .slide {
+                padding: 24px 46px
+            }
+            .slide h2 {
+                font-size: 23px
+            }
+            .slide .art {
+                font-size: 64px
+            }
+            .perks {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .cols {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column
+        }
+        
+        .auth {
+            flex: 1;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 920px;
+            margin: 36px auto 0;
+            padding: 0 12px
+        }
+        
+        .promo {
+            background: linear-gradient(120deg, #6d28d9, #db2777);
+            color: #fff;
+            border-radius: 12px 0 0 12px;
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px
+        }
+        
+        .promo h2 {
+            font-size: 30px;
+            line-height: 1.2
+        }
+        
+        .promo ul {
+            list-style: none;
+            line-height: 2.1
+        }
+        
+        .box {
+            background: var(--card);
+            border-radius: 0 12px 12px 0;
+            padding: 36px
+        }
+        
+        .box h1 {
+            font-size: 24px;
+            margin-bottom: 4px
+        }
+        
+        .sub {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px
+        }
+        
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px
+        }
+        
+        .field {
+            margin-bottom: 14px
+        }
+        
+        .field input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d6d5e0;
+            border-radius: 6px;
+            font-size: 14px
+        }
+        
+        .field input:focus {
+            outline: 2px solid var(--brand);
+            border-color: transparent
+        }
+        
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 400;
+            margin-bottom: 16px
+        }
+        
+        .submit {
+            width: 100%;
+            background: var(--brand);
+            color: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 700
+        }
+        
+        .submit:hover {
+            background: var(--brand-dark)
+        }
+        
+        .switch {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 16px
+        }
+        
+        .switch a {
+            color: var(--brand);
+            font-weight: 700
+        }
+        
+        .error {
+            color: #b91c1c;
+            font-size: 13px;
+            margin-bottom: 10px
+        }
+        
+        footer {
+            width: 100%
+        }
+        
+        @media(max-width:700px) {
+            .auth {
+                grid-template-columns: 1fr;
+                margin-top: 16px
+            }
+            .promo {
+                display: none
+            }
+            .box {
+                border-radius: 12px;
+                padding: 24px
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-  <div class="wrap top">
-    <a href="#">Sell With Us</a><a href="#">Help &amp; Support</a><a href="/login">Login</a><a href="/signup">Sign Up</a>
-  </div>
-  <div class="wrap main">
-    <a href="/" class="logo">Shopping<span>Arena</span></a>
-    <form class="search" action="/" method="get">
-      <input name="q" placeholder="Search in Shopping Arena" aria-label="Search">
-      <button aria-label="Search">🔍</button>
-    </form>
-    <button class="cart" aria-label="Cart">🛒<b id="count">0</b></button>
-  </div>
-</header>
+    <header>
+        <div class="wrap top">
+            <a href="#">Sell With Us</a><a href="#">Help &amp; Support</a><a href="/login">Login</a><a href="/signup">Sign Up</a>
+        </div>
+        <div class="wrap main">
+            <a href="/" class="logo">Shopping<span>Arena</span></a>
+            <form class="search" action="/" method="get">
+                <input name="q" placeholder="Search in Shopping Arena" aria-label="Search">
+                <button aria-label="Search">🔍</button>
+            </form>
+            <button class="cart" aria-label="Cart">🛒<b id="count">0</b></button>
+        </div>
+    </header>
 
-<main class="auth">
-  <section class="promo">
-    <h2>Join<br>Shopping Arena</h2>
-    <ul><li>🚚 Free Delivery</li><li>💵 Cash on Delivery</li><li>↩️ Easy Returns</li><li>✅ Verified Sellers</li></ul>
-  </section>
-  <section class="box">
-<h1>Create Account</h1><p class="sub">Sign up to start shopping</p>
-<form action="/signupform" method="post" id="signup">
-<div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="50"></div>
-<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required ></div>
-<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" data-pass></div>
-<div class="field"><label for="confirmPassword">Confirm Password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required data-pass></div>
-<label class="check"><input type="checkbox" id="show"> Show password</label>
-<p class="error" id="error" role="alert"></p>
-<button class="submit">Sign Up</button>
-</form>
-<p class="switch">Already have an account? <a href="/login">Login</a></p>
-  </section>
-</main>
+    <main class="auth">
+        <section class="promo">
+            <h2>Join<br>Shopping Arena</h2>
+            <ul>
+                <li>🚚 Free Delivery</li>
+                <li>💵 Cash on Delivery</li>
+                <li>↩️ Easy Returns
+                </li>
+                <li>✅ Verified Sellers</li>
+            </ul>
+        </section>
+        <section class="box">
+            <h1>Create Account</h1>
+            <p class="sub">Sign up to start shopping</p>
+            <form action="/signupform" method="post" id="signup">
+                <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="50"></div>
+                <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+                <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" data-pass></div>
+                <div class="field"><label for="confirmPassword">Confirm
+              Password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required data-pass></div>
+                <label class="check"><input type="checkbox" id="show"> Show
+            password</label>
+                <p class="error" id="error" role="alert"></p>
+                <button class="submit">Sign Up</button>
+            </form>
+            <p class="switch">Already have an account? <a href="/login">Login</a></p>
+        </section>
+    </main>
 
-<footer>
-  <div class="wrap cols">
-    <div><h4>Customer Care</h4><a href="#">Help Center</a><a href="#">How to Buy</a><a href="#">Returns &amp; Refunds</a><a href="#">Contact Us</a></div>
-    <div><h4>Shopping Arena</h4><a href="#">About Us</a><a href="#">Careers</a><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a></div>
-    <div><h4>Payment Methods</h4><a>Cash on Delivery</a><a>Debit / Credit Card</a><a>Mobile Wallet</a></div>
-    <div><h4>Follow Us</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
-  </div>
-  <div class="copy">© <span id="year"></span> Shopping Arena</div>
-</footer>
+    <footer>
+        <div class="wrap cols">
+            <div>
+                <h4>Customer Care</h4><a href="#">Help Center</a><a href="#">How to
+            Buy</a><a href="#">Returns &amp; Refunds</a><a href="#">Contact
+            Us</a></div>
+            <div>
+                <h4>Shopping Arena</h4><a href="#">About Us</a><a href="#">Careers</a><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a></div>
+            <div>
+                <h4>Payment Methods</h4><a>Cash on Delivery</a><a>Debit / Credit
+            Card</a><a>Mobile Wallet</a></div>
+            <div>
+                <h4>Follow Us</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
+        </div>
+        <div class="copy">© <span id="year"></span> Shopping Arena</div>
+    </footer>
 
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-const show = document.getElementById("show");
-show.onchange = () => document.querySelectorAll("[data-pass]").forEach(i => i.type = show.checked ? "text" : "password");
-document.getElementById("signup").onsubmit = e => {
-  const same = document.getElementById("password").value === document.getElementById("confirmPassword").value;
-  document.getElementById("error").textContent = same ? "" : "Passwords do not match.";
-  if(!same) e.preventDefault();
-};
-</script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+        const show = document.getElementById("show");
+        show.onchange = () => document.querySelectorAll("[data-pass]").forEach(i => i.type = show.checked ? "text" : "password");
+        document.getElementById("signup").onsubmit = e => {
+            const same = document.getElementById("password").value === document.getElementById("confirmPassword").value;
+            document.getElementById("error").textContent = same ? "" : "Passwords do not match.";
+            if (!same) e.preventDefault();
+        };
+    </script>
 </body>
+
 </html>
