@@ -54,8 +54,8 @@ app.post('/signupform', async(req, res) => {
     const hash = await bcrypt.hash(password, 10);
 
     // sql insert data query
-    const sql = 'INSERT INTO `users` (username, email, hashedpassowrd) VALUES (?, ?, ?)';
-    db.query(sql, [username, email, hash], (err, results) => {
+    const sql = 'INSERT INTO users (username, email, hashedpassowrd) VALUES (?, ?, ?)';
+    db.query(sql, [username, email, hash], (err) => {
         if (err) {
             return res.send('Error occurred while inserting user into database.');
         }
@@ -69,7 +69,7 @@ app.post('/login', async(req, res) => {
     const { email, password } = req.body;
 
     // sql select data query
-    const sql = 'SELECT * FROM `users` WHERE email = ?';
+    const sql = 'SELECT * FROM users WHERE email = ?';
     db.query(sql, [email], async(err, results) => {
         if (err) {
             return res.send('Error occurred while querying the database.');
