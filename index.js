@@ -57,7 +57,7 @@ app.post('/signupform', async(req, res) => {
 
     try {
         const hash = await bcrypt.hash(password, 10);
-        const sql = 'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)';
+        const sql = 'INSERT INTO users (username, email, hashedpassowrd) VALUES (?, ?, ?)';
         await db.execute(sql, [username, email, hash]);
         res.redirect('/login');
     } catch (err) {
