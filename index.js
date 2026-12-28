@@ -49,41 +49,47 @@ app.get('/signup', (req, res) => {
 
 // sign up route
 app.post('/signupform', async(req, res) => {
-    // parsing sign up form data
     const { username, email, password } = req.body;
-    const hash = await bcrypt.hash(password, 10);
 
-    // sql insert data query
-    const sql = 'INSERT INTO users (username, email, hashedpassowrd) VALUES (?, ?, ?)';
-    db.query(sql, [username, email, hash], (err) => {
-        if (err) {
-            return res.send('Error occurred while inserting user into database.');
-        }
+    if (!username || !email || !password || password.length < 8) {
+        return res.status(400).send('Fill all fields. Password needs 8+ characters.');
+    }
+
+    try {
+        const hash = await bcrypt.hash(password, 10);
+        const sql = 'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)';
+        await db.execute(sql, [username, email, hash]);
         res.redirect('/login');
-    });
+    } catch (err) {
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(409).send('Username or email already taken.');
+        }
+        console.error('Signup error:', err.message);
+        res.status(500).send('Error occurred while creating your account.');
+    }
 });
 
 // login route
 app.post('/login', async(req, res) => {
-    // parsing login form data 
     const { email, password } = req.body;
 
-    // sql select data query
-    const sql = 'SELECT * FROM users WHERE email = ?';
-    db.query(sql, [email], async(err, results) => {
-        if (err) {
-            return res.send('Error occurred while querying the database.');
+    if (!email || !password) {
+        return res.status(400).send('Enter your email and password.');
+    }
+
+    try {
+        const [rows] = await db.execute('SELECT * FROM users WHERE email = ?', [email]);
+        const user = rows[0];
+        const valid = user && await bcrypt.compare(password, user.password_hash);
+
+        if (!valid) {
+            return res.status(401).send('Invalid email or password.');
         }
-        if (results.length === 0) {
-            return res.send('No user with this email exist');
-        }
-        const user = results[0];
-        const isPasswordValid = await bcrypt.compare(password, user.hashedpassowrd);
-        if (!isPasswordValid) {
-            res.send('invalid password!');
-        }
-        res.send('login successfully');
-    });
+        res.send('Login successful');
+    } catch (err) {
+        console.error('Login error:', err.message);
+        res.status(500).send('Error occurred while logging in.');
+    }
 });
 
 app.listen(PORT, (error) => {
