@@ -82,7 +82,7 @@ app.post('/login', async(req, res) => {
         if (!isPasswordValid) {
             res.send('invalid password!');
         }
-        res.redirect('/dashboard');
+        res.send('login successfully');
     });
 });
 
